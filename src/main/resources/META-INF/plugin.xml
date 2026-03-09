@@ -1,15 +1,28 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.wadleeduhwan.favoritelinksplugin</id>
-    <name>Favorite-links-Plugin</name>
+    <name>Favorite Links</name>
     <vendor>wad-leeduhwan</vendor>
+
+    <description><![CDATA[
+    A simple plugin to save and manage your favorite links.<br/>
+    Store links as name-URL pairs per project, and open them in your browser with a single click from the status bar.<br/><br/>
+    <b>Features:</b>
+    <ul>
+        <li>Add / Edit / Delete links (name + URL)</li>
+        <li>Single click to open a link in the default browser</li>
+        <li>Status bar widget — click the web icon to show a popup</li>
+        <li>Per-project storage — links are saved and restored automatically</li>
+    </ul>
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.wadleeduhwan.favoritelinksplugin.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.wadleeduhwan.favoritelinksplugin.startup.MyProjectActivity" />
+        <statusBarWidgetFactory
+            id="FavoriteLinks"
+            implementation="com.github.wadleeduhwan.favoritelinksplugin.widget.FavoriteLinksWidgetFactory"/>
     </extensions>
 </idea-plugin>
